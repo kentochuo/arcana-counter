@@ -280,6 +280,30 @@ button:focus-visible,.tile:focus-visible{outline:3px solid var(--focus)!importan
 .en button{background:var(--panel2);color:#fff;border:1px solid var(--line);border-radius:3px}
 .en button.p3{border:0;color:#fff;background:linear-gradient(100deg,#c40d1a,#ff3b2f);clip-path:polygon(10% 0,100% 0,90% 100%,0 100%);padding:0 9px}
 @media (hover:hover){.en button:not([disabled]):hover{background:#222838;border-color:var(--gold)}.en button.p3:not([disabled]):hover{filter:brightness(1.15);background:linear-gradient(100deg,#c40d1a,#ff3b2f)}}
+
+/* 横向き(compact)のエネルギーを大きく(2026/12/08)
+   1人:操作列を少し広げ、数字を大きく、−/＋を横に並べ、+3も表示
+   2人対戦:操作列を2列にし、右の列をエネルギー専用に(上から 数字・＋・−・+3) */
+.app.compact .bar{width:96px}
+.app.compact .en{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"v v" "m p" "p3 p3";gap:4px;padding:6px 4px 4px 7px;flex-wrap:nowrap}
+.app.compact .en .lb{display:none}
+.app.compact .en .v{grid-area:v;font-size:36px;line-height:1;min-width:0;text-align:center}
+.app.compact .en .v::before{content:"ENERGY";display:block;font:700 9px/1 var(--en);letter-spacing:.14em;color:var(--muted);margin-bottom:3px}
+.app.compact .en .v small{display:inline;font-size:12px;margin-left:1px}
+.app.compact .en .em1{grid-area:m}
+.app.compact .en .ep1{grid-area:p}
+.app.compact .en button{min-width:0;min-height:40px;font-size:20px;padding:0}
+.app.compact .en .p3{display:block;grid-area:p3;min-height:32px;font-size:15px;clip-path:none;border-radius:3px}
+.app.compact.duel .bar{display:grid;grid-template-columns:76px 72px;grid-template-rows:repeat(4,auto);column-gap:6px;row-gap:4px;align-content:center;width:auto}
+.app.compact.duel .bar .spacer{display:none}
+.app.compact.duel .bar .who{grid-column:1;grid-row:1;justify-self:center}
+.app.compact.duel .bar .seg{grid-column:1;grid-row:2}
+.app.compact.duel .bar .ed{grid-column:1;grid-row:3}
+.app.compact.duel .bar .rs{grid-column:1;grid-row:4}
+.app.compact.duel .bar .en{grid-column:2;grid-row:1 / span 4;align-self:stretch;grid-template-columns:1fr;grid-template-areas:"v" "p" "m" "p3";align-content:center}
+.app.compact.duel .en .v{font-size:34px}
+.app.compact.duel .en button{min-height:34px}
+.app.compact.duel .en .p3{min-height:30px}
 </style>
 
 <div class="app" id="app">
