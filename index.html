@@ -372,6 +372,11 @@ body.duelbg{background:repeating-radial-gradient(circle at 50% 55%,rgba(255,255,
 .side[data-deck="P3P"] .tile[data-n="3"] .pip.on{background:var(--accent2);border-color:var(--accent2)}
 .side[data-deck="P3P"] .tn .tnext{box-shadow:inset 0 -3px 0 var(--accent2)}
 .side[data-deck="P3P"] .tn::before,.side[data-deck="P3P"] .tot::before{background:linear-gradient(180deg,var(--accent) 0 60%,var(--accent2) 60%)}
+
+/* 横向きの1人用:右の余白を詰め、カードを中央寄せ(2026/12/13) */
+.app.compact:not(.duel){padding-right:max(10px,env(safe-area-inset-right,0px))}
+.app.compact:not(.duel) .side.me .grid{padding-right:0}
+.app.compact:not(.duel):not(.ar) .tile img{object-position:center 28%}
 </style>
 
 <div class="app" id="app">
@@ -549,9 +554,25 @@ function fit(g, n) {
     const w = Math.min(wByW, (hCell - foot) * AR);
     if (w > best.w) best = {w, c, h: w / AR + foot, foot};
   }
+  // 横向きの1人用(2026/12/13):カードを最大1.3倍まで横に広げ、操作列の右〜画面の右端の真ん中に置く(右上の歯車とは重ならない幅に)。
+  // 列数は、広げた後のカードの面積がいちばん大きくなるものを選ぶ
+  if ($("app").classList.contains("compact") && st.mode !== "duel" && st.art !== "ar") {
+    let wb = null;
+    for (let c = 1; c <= n; c++) {
+      const r = Math.ceil(n / c), hCell = (H - gap * (r - 1)) / r, foot = Math.min(30, Math.max(20, hCell * .18)), artH = hCell - foot;
+      const widen = W2 => Math.min((W2 - gap * (c - 1)) / c, artH * AR * 1.3);
+      let w = widen(W);
+      const clear = 46, margin = (W - (w * c + gap * (c - 1))) / 2;
+      if (margin < clear) w = widen(W - 2 * (clear - margin));
+      if (w <= 0) continue;
+      const h = Math.min(hCell, w / AR + foot);
+      if (!wb || w * h > wb.w * wb.h) wb = {w, c, h, foot};
+    }
+    if (wb) best = wb;
+  }
   g.style.gridTemplateColumns = `repeat(${best.c}, ${Math.floor(best.w)}px)`;
   g.style.gridAutoRows = `${Math.floor(best.h)}px`;
-  const s = Math.min(best.w, best.h - best.foot);
+  const s = Math.min(best.w, (best.h - best.foot) * AR);
   g.style.setProperty("--fs-count", Math.max(18, Math.min(64, s * .32)) + "px");
   g.style.setProperty("--fs-num", Math.max(12, Math.min(30, s * .17)) + "px");
   g.style.setProperty("--fs-name", Math.max(10, Math.min(16, best.foot * .55)) + "px");
