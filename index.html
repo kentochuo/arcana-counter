@@ -343,6 +343,23 @@ body.duelbg{background:repeating-radial-gradient(circle at 50% 55%,rgba(255,255,
 .app.compact.duel .en button{min-height:32px}
 .app.compact.duel .tn .tv b{font-size:20px}
 .app.compact.duel .tn .tnext{min-height:32px;font-size:11px}
+
+/* アルカナの合計(P3/P3Pのみ。2026/12/13) */
+.tot{display:none;align-items:baseline;gap:6px;background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:4px;padding:4px 10px 4px 11px;position:relative;color:#fff;white-space:nowrap}
+.tot::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+.side[data-deck="P3"] .tot,.side[data-deck="P3P"] .tot{display:flex}
+.tot small{font:700 12px/1 var(--body);color:var(--strong)}
+.tot b{font:600 24px/1 var(--en);font-variant-numeric:tabular-nums;color:var(--accent-text)}
+.duel .tot{padding:2px 8px 2px 9px}.duel .tot b{font-size:20px}
+.app.compact .tot{justify-content:space-between;align-items:center;padding:3px 6px 3px 9px}
+.app.compact .tot small{font-size:10px;letter-spacing:0}
+.app.compact .tot b{font-size:22px}
+.app.compact.duel .bar .who{justify-self:start}
+.app.compact.duel .bar .tot{grid-column:1;grid-row:1;justify-self:end;padding:1px 5px 1px 7px;gap:2px}
+.app.compact.duel .tot small{display:none}
+.app.compact.duel .tot::after{content:"";}
+.app.compact.duel .tot b{font-size:18px}
+.app.compact.duel .tot b::before{content:"Σ";font-size:12px;color:var(--muted);margin-right:1px}
 </style>
 
 <div class="app" id="app">
@@ -416,6 +433,7 @@ function buildSide(p) {
       <div class="seg" role="group" aria-label="デッキ"></div><span class="spacer"></span>
       <div class="en" role="group" aria-label="エネルギー"><span class="lb">エネルギー</span><button class="em1" type="button" aria-label="エネルギーを1減らす">−</button><span class="v" aria-live="polite"></span><button class="ep1" type="button" aria-label="エネルギーを1増やす">＋</button></div>
       <div class="tn" role="group" aria-label="ターン"><span class="tv" aria-live="polite"></span><button class="tm1" type="button" aria-label="ターンを1戻す">−</button><button class="tnext" type="button" aria-label="次のターンへ(エネルギー+3)">次のターン<small>EN+3</small></button></div>
+      <div class="tot" aria-live="polite"></div>
       <button class="act ed" type="button"></button><button class="act rs" type="button">リセット</button></div>
     ${st.mode === "single" ? `<div class="hint"></div>` : ""}<div class="grid"></div>`;
   seg(el.querySelector(".seg"), DECKS.map(k => [k, k]), S.deck, v => { S.deck = v; U.editing = false; save(); render(); });
@@ -438,13 +456,21 @@ function buildSide(p) {
   onTap(tnBox.querySelector(".tnext"), () => { S.turn = (S.turn || 0) + 1; S.en = Math.min(10, (S.en || 0) + 3); save(); tnShow(); enShow(); });
   onTap(tnBox.querySelector(".tm1"), () => { if (S.turn > 0) { S.turn--; save(); tnShow(); } });
   tnShow();
+  // アルカナの合計(P3/P3Pのみ表示。主人公G3の【起】はアルカナマーカー1つにつきパワー+1000)
+  const totBox = el.querySelector(".tot");
+  const totShow = () => {
+    const c = S.cnt[S.deck] || {}, t = D.pool[S.deck].reduce((a, k) => a + (c[k] || 0), 0);
+    totBox.innerHTML = `<small>アルカナ合計</small><b>${t}</b>`;
+    totBox.setAttribute("aria-label", `アルカナの合計 ${t}`);
+  };
+  el._tot = totShow; totShow();
   const enBump = d => { S.en = Math.max(0, Math.min(10, (S.en || 0) + d)); save(); enShow(); };
   onTap(enBox.querySelector(".em1"), () => enBump(-1));
   onTap(enBox.querySelector(".ep1"), () => enBump(1));
   enShow();
   ed.onclick = () => { U.editing = !U.editing; fill(); };
   rs.onclick = () => {
-    if (U.arm) { clearTimeout(U.arm); U.arm = 0; S.cnt[S.deck] = {}; S.en = 0; S.turn = 0; save(); rs.textContent = "リセット"; rs.classList.remove("warn"); enShow(); tnShow(); fill(); return; }
+    if (U.arm) { clearTimeout(U.arm); U.arm = 0; S.cnt[S.deck] = {}; S.en = 0; S.turn = 0; save(); rs.textContent = "リセット"; rs.classList.remove("warn"); enShow(); tnShow(); totShow(); fill(); return; }
     rs.textContent = (st.mode === "duel" || $("app").classList.contains("compact")) ? "もう一度" : "もう一度で0に"; rs.classList.add("warn");
     U.arm = setTimeout(() => { U.arm = 0; rs.textContent = "リセット"; rs.classList.remove("warn"); }, 3000);
   };
@@ -465,6 +491,7 @@ function buildSide(p) {
       t.querySelectorAll(".pip").forEach((pp, i) => pp.classList.toggle("on", i < v));
       t.querySelector(".minus").disabled = !v;
       t.setAttribute("aria-label", `${name} ${v}。タップで1増やす`);
+      el._tot();
     };
     const tap = () => {
       if (U.editing) {
