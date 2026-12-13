@@ -233,7 +233,7 @@ button:focus-visible,.tile:focus-visible{outline:4px solid #000;outline-offset:2
 .side[data-deck="P4"]{--accent:#ffc61a;--accent-ink:#111;--accent-text:#ffd75e}
 .side[data-deck="P5"]{--accent:#ff2d2d;--accent-ink:#fff;--accent-text:#ff8a8a}
 body{background:
-  linear-gradient(118deg,transparent 0 66%,color-mix(in srgb,var(--deckc) 50%,transparent) 66% 67%,transparent 67% 69%,color-mix(in srgb,var(--deckc) 12%,transparent) 69% 76%,transparent 76%),
+  linear-gradient(118deg,transparent 0 66%,color-mix(in srgb,var(--deckc) 50%,transparent) 66% 67%,transparent 67% 67.5%,var(--deckc3) 67.5% 68%,transparent 68% 69%,color-mix(in srgb,var(--deckc2) 12%,transparent) 69% 76%,transparent 76%),
   repeating-radial-gradient(circle at 50% 55%,rgba(255,255,255,.03) 0 1px,transparent 1px 28px),
   radial-gradient(ellipse 90% 60% at 50% 40%,#141824,#06070a 75%);color:var(--fg)}
 button:focus-visible,.tile:focus-visible{outline:3px solid var(--focus)!important;outline-offset:2px;box-shadow:0 0 0 6px #000!important}
@@ -360,6 +360,18 @@ body.duelbg{background:repeating-radial-gradient(circle at 50% 55%,rgba(255,255,
 .app.compact.duel .tot::after{content:"";}
 .app.compact.duel .tot b{font-size:18px}
 .app.compact.duel .tot b::before{content:"Σ";font-size:12px;color:var(--muted);margin-right:1px}
+
+/* P3Pは青を基調に、ピンクを差し色に(2026/12/13) */
+:root{--deckc2:#ff2d2d;--deckc3:transparent}
+.side[data-deck="P3P"]{--accent:#3d7cff;--accent-ink:#fff;--accent-text:#f08cf0;--accent2:#e040e0}
+.side[data-deck="P3P"] .seg button[aria-pressed="true"]{box-shadow:3px 3px 0 var(--accent2)}
+.side[data-deck="P3P"] .who{box-shadow:3px 3px 0 var(--accent2)}
+.duel .side[data-deck="P3P"]{box-shadow:inset 0 3px 0 var(--accent),inset 0 5px 0 var(--accent2),0 8px 24px rgba(0,0,0,.5)}
+.duel .side[data-deck="P3P"]::before{background:linear-gradient(118deg,transparent 0 72%,color-mix(in srgb,var(--accent) 34%,transparent) 72% 73.2%,transparent 73.2% 73.8%,color-mix(in srgb,var(--accent2) 40%,transparent) 73.8% 74.3%,transparent 74.3%)}
+.side[data-deck="P3P"] .tile[data-n="3"]{box-shadow:0 0 0 1px var(--accent),0 0 22px color-mix(in srgb,var(--accent2) 50%,transparent)}
+.side[data-deck="P3P"] .tile[data-n="3"] .pip.on{background:var(--accent2);border-color:var(--accent2)}
+.side[data-deck="P3P"] .tn .tnext{box-shadow:inset 0 -3px 0 var(--accent2)}
+.side[data-deck="P3P"] .tn::before,.side[data-deck="P3P"] .tot::before{background:linear-gradient(180deg,var(--accent) 0 60%,var(--accent2) 60%)}
 </style>
 
 <div class="app" id="app">
@@ -377,7 +389,8 @@ body.duelbg{background:repeating-radial-gradient(circle at 50% 55%,rgba(255,255,
 <script>
 const D = JSON.parse(document.getElementById("data").textContent);
 const DECKS = ["P3","P3P","P4","P5"], SER = {P3:"P3",P3P:"P3",P4:"P4",P5:"P5"};
-const DCOL = {P3:"#2b8cff", P3P:"#e040e0", P4:"#ffc61a", P5:"#ff2d2d"};
+const DCOL = {P3:"#2b8cff", P3P:"#3d7cff", P4:"#ffc61a", P5:"#ff2d2d"};
+const PINK = "#e040e0";  // P3Pの差し色
 const LS = "arcana-counter-v2";
 const mkSide = deck => ({deck, sel:{}, cnt:{}, en:0, turn:0});
 let st = {mode:"single", art:"chara", flip:true, me:mkSide("P5"), opp:mkSide("P3")};
@@ -419,6 +432,8 @@ function renderTop() {
   $("app").classList.toggle("duel", st.mode === "duel");
   $("app").classList.toggle("ar", st.art === "ar");
   document.documentElement.style.setProperty("--deckc", DCOL[st.me.deck] || DCOL.P5);
+  document.documentElement.style.setProperty("--deckc2", st.me.deck === "P3P" ? PINK : (DCOL[st.me.deck] || DCOL.P5));
+  document.documentElement.style.setProperty("--deckc3", st.me.deck === "P3P" ? "color-mix(in srgb," + PINK + " 70%,transparent)" : "transparent");
   document.body.classList.toggle("duelbg", st.mode === "duel");
 }
 $("flip").onclick = () => { st.flip = !st.flip; save(); render(); };
