@@ -377,6 +377,58 @@ body.duelbg{background:repeating-radial-gradient(circle at 50% 55%,rgba(255,255,
 .app.compact:not(.duel){padding-right:max(10px,env(safe-area-inset-right,0px))}
 .app.compact:not(.duel) .side.me .grid{padding-right:0}
 .app.compact:not(.duel):not(.ar) .tile img{object-position:center 28%}
+
+/* ===== P3P「MOON」配色(2026/12/13):P3Pのゲーム画面(ピンク・えんじ・黄色)を参考に =====
+   背景:明るいピンクのグラデーション+右側にえんじの斜めの帯+左端に黄色の帯、右端に縦書きの大きな透かし文字
+   部品:えんじ地に白文字、淡いピンクの行、目立たせたいもの(選択中・次のターン・3つ揃い)は黄色地にえんじ文字 */
+:root{--m-bg1:#ffa3bd;--m-bg2:#ff6aa6;--m-row:#ffd2e0;--m-row2:#ffe6ee;--m-ma:#6b0d1a;--m-ma2:#4a0710;--m-ye:#ffe100}
+body.moon{background:
+  linear-gradient(90deg,var(--m-ye) 0 12px,transparent 12px),
+  linear-gradient(112deg,transparent 0 60%,rgba(107,13,26,.88) 60% 76%,rgba(107,13,26,.55) 76% 77%,transparent 77% 79%,rgba(107,13,26,.35) 79% 80%,transparent 80%),
+  linear-gradient(160deg,var(--m-bg1),var(--m-bg2));color:var(--m-ma)}
+body.moon::before{content:"S.E.E.S.";position:fixed;right:-.06em;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;
+  font:italic 900 min(26vh,30vw)/1 var(--en);letter-spacing:-.02em;color:rgba(255,255,255,.2);pointer-events:none;z-index:0;white-space:nowrap}
+body.moon .app{position:relative;z-index:1}
+body.moon .top .seg button{background:var(--m-row);color:var(--m-ma);border-color:var(--m-ma)}
+body.moon .top .seg button[aria-pressed="true"]{background:var(--m-ye);color:var(--m-ma);border-color:var(--m-ma);box-shadow:3px 3px 0 var(--m-ma)}
+body.moon .act#flip{background:var(--m-row);color:var(--m-ma);border-color:var(--m-ma)}
+body.moon .gear{background:var(--m-ma);color:#fff;border-color:var(--m-ma)}
+body.moon .compact.menu .top,body.moon .app.compact.menu .top{background:var(--m-row2);border-color:var(--m-ma)}
+.side.moon{--accent:var(--m-ma);--accent-ink:#fff;--accent-text:var(--m-ma)}
+.side.moon .seg button{background:var(--m-row);color:var(--m-ma);border:1px solid var(--m-ma)}
+.side.moon .seg button[aria-pressed="true"]{background:var(--m-ye);color:var(--m-ma);border-color:var(--m-ma);box-shadow:3px 3px 0 var(--m-ma)}
+.side.moon .en,.side.moon .tn,.side.moon .tot{background:rgba(255,230,238,.94);border:1px solid var(--m-ma);color:var(--m-ma)}
+.side.moon .en::before,.side.moon .tn::before,.side.moon .tot::before{background:var(--m-ma)}
+.side.moon .en .lb,.side.moon .tot small{color:var(--m-ma)}
+.side.moon .en .v,.side.moon .tn .tv,.side.moon .tot b{color:var(--m-ma)}
+.side.moon .en .v small,.side.moon .tn .tv small,.side.moon .en .v::before{color:rgba(107,13,26,.7)}
+.side.moon .en.full .v{color:#d4006a}
+.side.moon .en button,.side.moon .tn .tm1{background:var(--m-ma);color:#fff;border:1px solid var(--m-ma)}
+.side.moon .tn .tnext{background:var(--m-ye);color:var(--m-ma);border:2px solid var(--m-ma);box-shadow:none;font-weight:900}
+.side.moon .tn .tnext small{color:var(--m-ma)}
+.side.moon .act{background:var(--m-ma);color:#fff;border-color:var(--m-ma)}
+.side.moon .act.on{background:var(--m-ye);color:var(--m-ma);border-color:var(--m-ma)}
+.side.moon .act.warn{background:#d4006a;border-color:#d4006a;color:#fff}
+.side.moon .who{background:var(--m-ye);color:var(--m-ma);box-shadow:3px 3px 0 var(--m-ma)}
+.side.moon .hint{color:var(--m-ma);background:rgba(255,230,238,.88);border-radius:4px;padding:3px 8px;align-self:flex-start}
+.side.moon .tile{border:1px solid var(--m-ma);box-shadow:0 4px 12px rgba(74,7,16,.35)}
+.side.moon .foot{background:var(--m-ma);border-top:0}
+.side.moon .name{color:#fff}
+.side.moon .num{background:var(--m-ye);color:var(--m-ma);border-color:var(--m-ma)}
+.side.moon .count{background:rgba(74,7,16,.86);border-color:rgba(255,255,255,.35)}
+.side.moon .pip{border-color:rgba(255,255,255,.6)}
+.side.moon .pip.on{background:#ff8fc0;border-color:#ff8fc0}
+.side.moon .tile[data-n="3"]{border:3px solid var(--m-ye);box-shadow:0 0 0 1px var(--m-ma),0 0 20px rgba(255,225,0,.7)}
+.side.moon .tile[data-n="3"] .count{background:var(--m-ye);color:var(--m-ma);border-color:var(--m-ma)}
+.side.moon .tile[data-n="3"] .pip.on{background:var(--m-ye);border-color:var(--m-ye)}
+.side.moon .minus,.side.moon .mv{background:var(--m-ma);border-color:rgba(255,255,255,.6)}
+.side.moon .edit .tile.sel,.side.moon .grid.edit .tile.sel{border:3px solid var(--m-ye)}
+.side.moon .check{background:var(--m-ye);color:var(--m-ma)}
+.duel .side.moon{background:
+  linear-gradient(112deg,transparent 0 64%,rgba(107,13,26,.8) 64% 78%,transparent 78%),
+  linear-gradient(160deg,var(--m-bg1),var(--m-bg2));
+  box-shadow:inset 6px 0 0 var(--m-ye),0 8px 24px rgba(0,0,0,.5)}
+.duel .side.moon::before{background:none}
 </style>
 
 <div class="app" id="app">
@@ -384,6 +436,7 @@ body.duelbg{background:repeating-radial-gradient(circle at 50% 55%,rgba(255,255,
   <div class="top">
     <div class="seg" role="group" aria-label="人数" id="mode"></div>
     <div class="seg" role="group" aria-label="絵柄" id="art"></div>
+    <div class="seg" role="group" aria-label="P3Pの配色" id="p3pt"></div>
     <span class="spacer"></span>
     <button class="act" id="flip" type="button" hidden>相手側を逆さに</button>
   </div>
@@ -432,6 +485,8 @@ function imgFor(name, deck) {
 function renderTop() {
   seg($("mode"), [["single","1人"],["duel","2人対戦"]], st.mode, v => { st.mode = v; save(); render(); });
   seg($("art"), [["chara","キャラ"],["ar","アルカナ(AR+)"]], st.art, v => { st.art = v; save(); render(); });
+  seg($("p3pt"), [["moon","P3P:MOON"],["blue","P3P:青"]], st.p3pt || "moon", v => { st.p3pt = v; save(); render(); });
+  document.body.classList.toggle("moon", st.me.deck === "P3P" && (st.p3pt || "moon") === "moon");
   $("flip").hidden = st.mode !== "duel";
   $("flip").classList.toggle("on", st.flip);
   $("app").classList.toggle("duel", st.mode === "duel");
@@ -446,7 +501,7 @@ $("flip").onclick = () => { st.flip = !st.flip; save(); render(); };
 function buildSide(p) {
   const S = st[p], U = ui[p];
   const el = document.createElement("section");
-  el.className = "side " + p + (p === "opp" && st.flip ? " flip" : "");
+  el.className = "side " + p + (p === "opp" && st.flip ? " flip" : "") + (S.deck === "P3P" && (st.p3pt || "moon") === "moon" ? " moon" : "");
   el.dataset.deck = S.deck;
   el.setAttribute("aria-label", p === "me" ? "自分" : "相手");
   el.innerHTML = `<div class="bar">${st.mode === "duel" ? `<span class="who">${p === "me" ? "自分" : "相手"}</span>` : ""}
