@@ -315,6 +315,34 @@ body.duelbg{background:repeating-radial-gradient(circle at 50% 55%,rgba(255,255,
 .edit .tile.sel .mv{display:block}
 .mv[disabled]{opacity:.3}
 .check{width:auto;min-width:22px;padding:0 4px;box-sizing:border-box}
+
+/* ターン(2026/12/13) */
+.tn{display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:4px;padding:2px 4px 2px 8px;position:relative}
+.tn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+.tn .tv{display:flex;align-items:baseline;gap:4px;color:#fff;white-space:nowrap}
+.tn .tv small{font:700 10px/1 var(--en);letter-spacing:.12em;color:var(--muted)}
+.tn .tv b{font:600 22px/1 var(--en);min-width:1.1em;text-align:center;font-variant-numeric:tabular-nums}
+.tn button{font:700 14px/1 var(--body);min-height:36px;border:1px solid var(--line);border-radius:3px;background:var(--panel2);color:#fff;cursor:pointer;padding:0 8px}
+.tn .tm1{min-width:32px;padding:0}
+.tn .tnext{border:0;background:var(--accent);color:var(--accent-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px 10px}
+.tn .tnext small{font:700 9px/1 var(--en);letter-spacing:.08em;opacity:.85}
+.tn button[disabled]{opacity:.35;cursor:default}
+@media (hover:hover){.tn .tnext:hover{filter:brightness(1.15)}}
+.duel .tn button{min-height:32px}.duel .tn .tv b{font-size:18px}
+/* 横向き:1人は操作列の中にエネルギーの下、2人対戦はエネルギーと同じ右の列に */
+.app.compact .tn{display:grid;grid-template-columns:1fr auto;grid-template-areas:"tv tm" "nx nx";gap:4px;padding:5px 4px 4px 7px}
+.app.compact .tn .tv{grid-area:tv;flex-direction:column;align-items:flex-start;gap:1px}
+.app.compact .tn .tv small{font-size:9px}
+.app.compact .tn .tv b{font-size:24px;text-align:left}
+.app.compact .tn .tm1{grid-area:tm;min-width:28px;min-height:28px;align-self:center}
+.app.compact .tn .tnext{grid-area:nx;min-height:38px;font-size:13px;padding:2px 1px;white-space:nowrap;letter-spacing:0}
+.app.compact.duel .bar{grid-template-rows:repeat(4,auto)}
+.app.compact.duel .bar .en{grid-row:1 / span 2;grid-template-columns:1fr 1fr;grid-template-areas:"v v" "m p";align-self:end}
+.app.compact.duel .bar .tn{grid-column:2;grid-row:3 / span 2;align-self:start}
+.app.compact.duel .en .v{font-size:30px}
+.app.compact.duel .en button{min-height:32px}
+.app.compact.duel .tn .tv b{font-size:20px}
+.app.compact.duel .tn .tnext{min-height:32px;font-size:11px}
 </style>
 
 <div class="app" id="app">
@@ -334,14 +362,14 @@ const D = JSON.parse(document.getElementById("data").textContent);
 const DECKS = ["P3","P3P","P4","P5"], SER = {P3:"P3",P3P:"P3",P4:"P4",P5:"P5"};
 const DCOL = {P3:"#2b8cff", P3P:"#e040e0", P4:"#ffc61a", P5:"#ff2d2d"};
 const LS = "arcana-counter-v2";
-const mkSide = deck => ({deck, sel:{}, cnt:{}, en:0});
+const mkSide = deck => ({deck, sel:{}, cnt:{}, en:0, turn:0});
 let st = {mode:"single", art:"chara", flip:true, me:mkSide("P5"), opp:mkSide("P3")};
 try {
   const s = JSON.parse(localStorage.getItem(LS) || "null");
   if (s) st = Object.assign(st, s);
   else { const o = JSON.parse(localStorage.getItem("arcana-counter-v1") || "null"); if (o) Object.assign(st.me, o); }
 } catch(e) {}
-for (const p of ["me","opp"]) if (typeof st[p].en !== "number") st[p].en = 0;
+for (const p of ["me","opp"]) { if (typeof st[p].en !== "number") st[p].en = 0; if (typeof st[p].turn !== "number") st[p].turn = 0; }
 // 2026/12/13:P3Pの初期表示を「愚者・審判・死神・女帝・星・恋愛・永劫・節制・女教皇」に変更(保存済みのP3Pの選択も一度だけ置き換え)
 if ((st.v || 0) < 3) { for (const p of ["me","opp"]) if (st[p].sel) delete st[p].sel.P3P; st.v = 3; }
 // カードプールにないアルカナは出さない(D.pool:そのデッキで置かれうるアルカナ。2026/12/08)
@@ -386,7 +414,8 @@ function buildSide(p) {
   el.setAttribute("aria-label", p === "me" ? "自分" : "相手");
   el.innerHTML = `<div class="bar">${st.mode === "duel" ? `<span class="who">${p === "me" ? "自分" : "相手"}</span>` : ""}
       <div class="seg" role="group" aria-label="デッキ"></div><span class="spacer"></span>
-      <div class="en" role="group" aria-label="エネルギー"><span class="lb">エネルギー</span><button class="em1" type="button" aria-label="エネルギーを1減らす">−</button><span class="v" aria-live="polite"></span><button class="ep1" type="button" aria-label="エネルギーを1増やす">＋</button><button class="ep3 p3" type="button" aria-label="エネルギーを3増やす(ターン開始時のチャージ)">+3</button></div>
+      <div class="en" role="group" aria-label="エネルギー"><span class="lb">エネルギー</span><button class="em1" type="button" aria-label="エネルギーを1減らす">−</button><span class="v" aria-live="polite"></span><button class="ep1" type="button" aria-label="エネルギーを1増やす">＋</button></div>
+      <div class="tn" role="group" aria-label="ターン"><span class="tv" aria-live="polite"></span><button class="tm1" type="button" aria-label="ターンを1戻す">−</button><button class="tnext" type="button" aria-label="次のターンへ(エネルギー+3)">次のターン<small>EN+3</small></button></div>
       <button class="act ed" type="button"></button><button class="act rs" type="button">リセット</button></div>
     ${st.mode === "single" ? `<div class="hint"></div>` : ""}<div class="grid"></div>`;
   seg(el.querySelector(".seg"), DECKS.map(k => [k, k]), S.deck, v => { S.deck = v; U.editing = false; save(); render(); });
@@ -397,16 +426,25 @@ function buildSide(p) {
     enBox.querySelector(".v").innerHTML = `${v}<small>/10</small>`;
     enBox.classList.toggle("full", v >= 10);
     enBox.querySelector(".em1").disabled = v <= 0;
-    enBox.querySelector(".ep1").disabled = enBox.querySelector(".ep3").disabled = v >= 10;
+    enBox.querySelector(".ep1").disabled = v >= 10;
   };
+  // ターン(2026/12/13):「次のターン」でターン+1とエネルギー+3(上限10)
+  const tnBox = el.querySelector(".tn");
+  const tnShow = () => {
+    const t = S.turn || 0;
+    tnBox.querySelector(".tv").innerHTML = `<small>TURN</small><b>${t}</b>`;
+    tnBox.querySelector(".tm1").disabled = t <= 0;
+  };
+  onTap(tnBox.querySelector(".tnext"), () => { S.turn = (S.turn || 0) + 1; S.en = Math.min(10, (S.en || 0) + 3); save(); tnShow(); enShow(); });
+  onTap(tnBox.querySelector(".tm1"), () => { if (S.turn > 0) { S.turn--; save(); tnShow(); } });
+  tnShow();
   const enBump = d => { S.en = Math.max(0, Math.min(10, (S.en || 0) + d)); save(); enShow(); };
   onTap(enBox.querySelector(".em1"), () => enBump(-1));
   onTap(enBox.querySelector(".ep1"), () => enBump(1));
-  onTap(enBox.querySelector(".ep3"), () => enBump(3));
   enShow();
   ed.onclick = () => { U.editing = !U.editing; fill(); };
   rs.onclick = () => {
-    if (U.arm) { clearTimeout(U.arm); U.arm = 0; S.cnt[S.deck] = {}; S.en = 0; save(); rs.textContent = "リセット"; rs.classList.remove("warn"); enShow(); fill(); return; }
+    if (U.arm) { clearTimeout(U.arm); U.arm = 0; S.cnt[S.deck] = {}; S.en = 0; S.turn = 0; save(); rs.textContent = "リセット"; rs.classList.remove("warn"); enShow(); tnShow(); fill(); return; }
     rs.textContent = (st.mode === "duel" || $("app").classList.contains("compact")) ? "もう一度" : "もう一度で0に"; rs.classList.add("warn");
     U.arm = setTimeout(() => { U.arm = 0; rs.textContent = "リセット"; rs.classList.remove("warn"); }, 3000);
   };
@@ -451,7 +489,7 @@ function buildSide(p) {
     ed.textContent = U.editing ? "完了" : (st.mode === "duel" || $("app").classList.contains("compact") ? "選択" : "表示するアルカナ");
     ed.classList.toggle("on", U.editing);
     if (hint) hint.textContent = U.editing ? `タップで表示/非表示、◀ ▶ で並べ替え(${S.sel[S.deck].length}個表示中。新しく選んだものは最後に入ります)`
-      : (list.length ? "タップで＋1(最大3)、右上の「−」で−1。エネルギーは上の＋/−(ターン開始時は+3)、リセットでアルカナとエネルギーを0に" : "「表示するアルカナ」からデッキのアルカナを選んでください");
+      : (list.length ? "タップで＋1(最大3)、右上の「−」で−1。「次のターン」でターン+1とエネルギー+3。リセットでアルカナ・エネルギー・ターンを0に" : "「表示するアルカナ」からデッキのアルカナを選んでください");
     el._fit = () => fit(grid, list.length);
     el._fit();
   }
