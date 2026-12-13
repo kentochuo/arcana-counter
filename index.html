@@ -429,6 +429,30 @@ body.moon .compact.menu .top,body.moon .app.compact.menu .top{background:var(--m
   linear-gradient(160deg,var(--m-bg1),var(--m-bg2));
   box-shadow:inset 6px 0 0 var(--m-ye),0 8px 24px rgba(0,0,0,.5)}
 .duel .side.moon::before{background:none}
+
+/* 横向き:デッキの切り替えは歯車の中へ。各プレイヤーの列には今のデッキ名だけを表示(2026/12/13) */
+.dksel{display:none}
+.dk{display:none}
+.app.compact .side .bar .seg{display:none}
+.app.compact .dk{display:block;align-self:center;font:italic 700 18px/1 var(--en);letter-spacing:.06em;color:var(--accent-ink);background:var(--accent);padding:4px 12px;transform:skewX(-12deg);box-shadow:3px 3px 0 #000;text-align:center}
+.side[data-deck="P3P"] .dk{box-shadow:3px 3px 0 var(--accent2,#000)}
+.side.moon .dk{background:var(--m-ye);color:var(--m-ma);box-shadow:3px 3px 0 var(--m-ma)}
+.app.compact.menu .top{flex-direction:column;align-items:flex-start;gap:8px;max-width:min(560px,calc(100vw - 70px))}
+.app.compact.menu .top .seg{flex-wrap:wrap}
+.app.compact.menu .dksel{display:flex;align-items:center;gap:8px}
+.app.compact.menu .dksel[hidden]{display:none}
+.dksel .gl{font:700 12px/1 var(--body);color:var(--muted);min-width:6.5em}
+body.moon .dksel .gl{color:var(--m-ma)}
+/* 空いた分、横向き1人用のエネルギー・ターンのボタンを大きく */
+.app.compact:not(.duel) .en button{min-height:48px;font-size:22px}
+.app.compact:not(.duel) .tn .tnext{min-height:48px;font-size:14px}
+.app.compact:not(.duel) .tn .tm1{min-width:34px;min-height:34px}
+.app.compact:not(.duel) .bar{gap:6px}
+/* 2人対戦:左の列は 帯(自分/相手)・デッキ名・選択・リセット */
+.app.compact.duel .bar .dk{grid-column:1;grid-row:2;justify-self:start;font-size:15px;padding:6px 8px}
+.app.compact.duel .bar .tot{grid-row:2 !important;align-self:center}
+.app.compact.duel .bar .who{justify-self:center !important}
+.app.compact.duel .bar .ed,.app.compact.duel .bar .rs{min-height:38px}
 </style>
 
 <div class="app" id="app">
@@ -437,6 +461,8 @@ body.moon .compact.menu .top,body.moon .app.compact.menu .top{background:var(--m
     <div class="seg" role="group" aria-label="人数" id="mode"></div>
     <div class="seg" role="group" aria-label="絵柄" id="art"></div>
     <div class="seg" role="group" aria-label="P3Pの配色" id="p3pt"></div>
+    <div class="dksel" id="dkme"><span class="gl">自分のデッキ</span><div class="seg" role="group" aria-label="自分のデッキ"></div></div>
+    <div class="dksel" id="dkopp"><span class="gl">相手のデッキ</span><div class="seg" role="group" aria-label="相手のデッキ"></div></div>
     <span class="spacer"></span>
     <button class="act" id="flip" type="button" hidden>相手側を逆さに</button>
   </div>
@@ -487,6 +513,12 @@ function renderTop() {
   seg($("art"), [["chara","キャラ"],["ar","アルカナ(AR+)"]], st.art, v => { st.art = v; save(); render(); });
   seg($("p3pt"), [["moon","P3P:MOON"],["blue","P3P:青"]], st.p3pt || "moon", v => { st.p3pt = v; save(); render(); });
   document.body.classList.toggle("moon", st.me.deck === "P3P" && (st.p3pt || "moon") === "moon");
+  // 横向きではデッキの切り替えを歯車の中に(2026/12/13)
+  const setDeck = (p, v) => { st[p].deck = v; ui[p].editing = false; save(); render(); };
+  seg($("dkme").querySelector(".seg"), DECKS.map(k => [k, k]), st.me.deck, v => setDeck("me", v));
+  seg($("dkopp").querySelector(".seg"), DECKS.map(k => [k, k]), st.opp.deck, v => setDeck("opp", v));
+  $("dkopp").hidden = st.mode !== "duel";
+  $("dkme").querySelector(".gl").textContent = st.mode === "duel" ? "自分のデッキ" : "デッキ";
   $("flip").hidden = st.mode !== "duel";
   $("flip").classList.toggle("on", st.flip);
   $("app").classList.toggle("duel", st.mode === "duel");
@@ -505,7 +537,7 @@ function buildSide(p) {
   el.dataset.deck = S.deck;
   el.setAttribute("aria-label", p === "me" ? "自分" : "相手");
   el.innerHTML = `<div class="bar">${st.mode === "duel" ? `<span class="who">${p === "me" ? "自分" : "相手"}</span>` : ""}
-      <div class="seg" role="group" aria-label="デッキ"></div><span class="spacer"></span>
+      <div class="seg" role="group" aria-label="デッキ"></div><span class="dk">${S.deck}</span><span class="spacer"></span>
       <div class="en" role="group" aria-label="エネルギー"><span class="lb">エネルギー</span><button class="em1" type="button" aria-label="エネルギーを1減らす">−</button><span class="v" aria-live="polite"></span><button class="ep1" type="button" aria-label="エネルギーを1増やす">＋</button></div>
       <div class="tn" role="group" aria-label="ターン"><span class="tv" aria-live="polite"></span><button class="tm1" type="button" aria-label="ターンを1戻す">−</button><button class="tnext" type="button" aria-label="次のターンへ(エネルギー+3)">次のターン<small>EN+3</small></button></div>
       <div class="tot" aria-live="polite"></div>
