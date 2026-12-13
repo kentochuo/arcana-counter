@@ -453,6 +453,112 @@ body.moon .dksel .gl{color:var(--m-ma)}
 .app.compact.duel .bar .tot{grid-row:2 !important;align-self:center}
 .app.compact.duel .bar .who{justify-self:center !important}
 .app.compact.duel .bar .ed,.app.compact.duel .bar .rs{min-height:38px}
+
+/* ===== P5「PHANTOM」(2026/12/13):赤・黒・白、網点、白い太枠、斜めに傾けた札 ===== */
+:root{--q-red:#e5001a;--q-blk:#0c0c0c}
+body.phantom{color:#fff;background:
+  radial-gradient(circle,rgba(0,0,0,.2) 1.1px,transparent 1.5px) 0 0/8px 8px,
+  linear-gradient(90deg,var(--q-blk) 0 12px,transparent 12px),
+  linear-gradient(114deg,transparent 0 57%,var(--q-blk) 57% 69%,transparent 69% 70.5%,var(--q-blk) 70.5% 71.5%,transparent 71.5% 73%,#fff 73% 73.4%,transparent 73.4%),
+  linear-gradient(160deg,#ff2236,#b8000f)}
+body.phantom::before{content:"PHANTOM";position:fixed;right:-.08em;top:50%;transform:translateY(-50%) skewY(-4deg);writing-mode:vertical-rl;
+  font:italic 900 min(22vh,26vw)/1 var(--en);color:rgba(255,255,255,.16);pointer-events:none;z-index:0;white-space:nowrap}
+body.phantom .app{position:relative;z-index:1}
+body.phantom .gear{background:var(--q-blk);color:#fff;border:2px solid #fff}
+body.phantom .top .seg button,body.phantom .act#flip{background:var(--q-blk);color:#fff;border:2px solid #fff}
+body.phantom .top .seg button[aria-pressed="true"]{background:#fff;color:var(--q-blk);box-shadow:4px 4px 0 var(--q-blk)}
+body.phantom .app.compact.menu .top{background:var(--q-red);border:2px solid #fff;box-shadow:6px 6px 0 var(--q-blk)}
+body.phantom .dksel .gl{color:#fff}
+.side.phantom{--accent:var(--q-red);--accent-ink:#fff;--accent-text:#fff}
+.side.phantom .seg button{background:var(--q-blk);color:#fff;border:2px solid #fff}
+.side.phantom .seg button[aria-pressed="true"]{background:#fff;color:var(--q-blk);box-shadow:4px 4px 0 var(--q-blk)}
+.side.phantom .en,.side.phantom .tn,.side.phantom .tot{background:var(--q-blk);border:2px solid #fff;color:#fff;clip-path:polygon(0 4%,100% 0,98% 100%,2% 96%)}
+.side.phantom .en::before,.side.phantom .tn::before,.side.phantom .tot::before{background:var(--q-red);width:5px}
+.side.phantom .en .lb,.side.phantom .tot small{color:#fff}
+.side.phantom .en .v,.side.phantom .tn .tv,.side.phantom .tot b{color:#fff}
+.side.phantom .en .v small,.side.phantom .tn .tv small,.side.phantom .en .v::before{color:rgba(255,255,255,.7)}
+.side.phantom .en.full .v{color:#ff5a6a}
+.side.phantom .en button,.side.phantom .tn .tm1{background:var(--q-red);color:#fff;border:2px solid #fff;border-radius:0;transform:skewX(-8deg)}
+.side.phantom .tn .tnext{background:#fff;color:var(--q-blk);border:0;border-radius:0;transform:skewX(-8deg);box-shadow:4px 4px 0 var(--q-red);font-weight:900}
+.side.phantom .tn .tnext small{color:var(--q-red)}
+.side.phantom .act{background:var(--q-blk);color:#fff;border:2px solid #fff;border-radius:0;transform:skewX(-6deg)}
+.side.phantom .act.on{background:#fff;color:var(--q-blk)}
+.side.phantom .act.warn{background:#fff;color:var(--q-red);border-color:var(--q-red)}
+.side.phantom .who,.side.phantom .dk{background:#fff;color:var(--q-blk);box-shadow:4px 4px 0 var(--q-blk)}
+.side.phantom .hint{color:#fff;background:var(--q-blk);padding:3px 8px;align-self:flex-start}
+.side.phantom .tile{border:3px solid #fff;border-radius:0;box-shadow:6px 6px 0 var(--q-blk)}
+.side.phantom .foot{background:var(--q-blk);border-top:2px solid #fff}
+.side.phantom .name{color:#fff;font-style:italic}
+.side.phantom .num{background:#fff;color:var(--q-blk);border:2px solid var(--q-blk);transform:rotate(-6deg)}
+.side.phantom .count{background:#fff;color:var(--q-blk);border:2px solid var(--q-blk);border-radius:0;transform:rotate(-4deg)}
+.side.phantom .pip{border-color:#fff}
+.side.phantom .pip.on{background:var(--q-red);border-color:#fff}
+.side.phantom .tile[data-n="3"]{border-color:var(--q-blk);box-shadow:0 0 0 3px #fff,8px 8px 0 var(--q-blk)}
+.side.phantom .tile[data-n="3"] .foot{background:var(--q-red)}
+.side.phantom .tile[data-n="3"] .count{background:var(--q-red);color:#fff;border-color:#fff}
+.side.phantom .tile[data-n="3"] .pip.on{background:#fff;border-color:#fff}
+.side.phantom .minus,.side.phantom .mv{background:var(--q-blk);border:2px solid #fff;border-radius:0}
+.side.phantom .tile.sel{border:3px solid #fff;box-shadow:0 0 0 3px var(--q-blk)}
+.side.phantom .check{background:var(--q-red);color:#fff;border-radius:0}
+.duel .side.phantom{background:
+  radial-gradient(circle,rgba(0,0,0,.2) 1.1px,transparent 1.5px) 0 0/8px 8px,
+  linear-gradient(114deg,transparent 0 62%,var(--q-blk) 62% 74%,transparent 74%),
+  linear-gradient(160deg,#ff2236,#b8000f);box-shadow:inset 0 4px 0 #fff,0 8px 24px rgba(0,0,0,.5)}
+.duel .side.phantom::before{background:none}
+
+/* ===== P4「TV」(2026/12/13):黄・黒、テレビの走査線、角の丸い黒枠 ===== */
+:root{--t-ye:#ffd60a;--t-ye2:#fff6c2;--t-blk:#111}
+body.tv{color:var(--t-blk);background:
+  repeating-linear-gradient(0deg,rgba(0,0,0,.055) 0 2px,transparent 2px 4px),
+  linear-gradient(90deg,var(--t-blk) 0 12px,transparent 12px),
+  linear-gradient(114deg,transparent 0 59%,var(--t-blk) 59% 72%,transparent 72% 74%,var(--t-blk) 74% 75%,transparent 75%),
+  linear-gradient(160deg,#ffe75a,#ffc300)}
+body.tv::before{content:"MIDNIGHT";position:fixed;right:-.06em;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;
+  font:900 min(22vh,26vw)/1 var(--en);color:rgba(255,214,10,.22);pointer-events:none;z-index:0;white-space:nowrap}
+body.tv .app{position:relative;z-index:1}
+body.tv .gear{background:var(--t-blk);color:var(--t-ye);border:2px solid var(--t-blk);border-radius:10px}
+body.tv .top .seg button,body.tv .act#flip{background:var(--t-ye2);color:var(--t-blk);border:2px solid var(--t-blk);border-radius:8px;transform:none}
+body.tv .top .seg button[aria-pressed="true"]{background:var(--t-blk);color:var(--t-ye);box-shadow:3px 3px 0 #fff}
+body.tv .app.compact.menu .top{background:var(--t-ye2);border:3px solid var(--t-blk);border-radius:12px;box-shadow:5px 5px 0 var(--t-blk)}
+body.tv .dksel .gl{color:var(--t-blk)}
+.side.tv{--accent:var(--t-blk);--accent-ink:var(--t-ye);--accent-text:var(--t-blk)}
+.side.tv .seg button{background:var(--t-ye2);color:var(--t-blk);border:2px solid var(--t-blk);border-radius:8px;transform:none}
+.side.tv .seg button[aria-pressed="true"]{background:var(--t-blk);color:var(--t-ye);box-shadow:3px 3px 0 #fff}
+.side.tv .en,.side.tv .tn,.side.tv .tot{background:var(--t-ye2);border:3px solid var(--t-blk);border-radius:12px;color:var(--t-blk);box-shadow:4px 4px 0 var(--t-blk)}
+.side.tv .en::before,.side.tv .tn::before,.side.tv .tot::before{display:none}
+.side.tv .en .lb,.side.tv .tot small{color:var(--t-blk)}
+.side.tv .en .v,.side.tv .tn .tv,.side.tv .tot b{color:var(--t-blk)}
+.side.tv .en .v small,.side.tv .tn .tv small,.side.tv .en .v::before{color:rgba(17,17,17,.6)}
+.side.tv .en.full .v{color:#c75b00}
+.side.tv .en button,.side.tv .tn .tm1{background:var(--t-blk);color:var(--t-ye);border:0;border-radius:8px}
+.side.tv .tn .tnext{background:var(--t-blk);color:var(--t-ye);border:3px solid var(--t-ye);border-radius:10px;box-shadow:0 0 0 2px var(--t-blk);font-weight:900}
+.side.tv .tn .tnext small{color:#fff}
+.side.tv .act{background:var(--t-blk);color:var(--t-ye);border:0;border-radius:10px}
+.side.tv .act.on{background:var(--t-ye);color:var(--t-blk);border:2px solid var(--t-blk)}
+.side.tv .act.warn{background:#c75b00;color:#fff}
+.side.tv .who,.side.tv .dk{background:var(--t-blk);color:var(--t-ye);box-shadow:3px 3px 0 #fff;transform:none;border-radius:8px}
+.side.tv .hint{color:var(--t-blk);background:var(--t-ye2);border-radius:8px;padding:3px 8px;align-self:flex-start}
+.side.tv .tile{border:3px solid var(--t-blk);border-radius:12px;box-shadow:4px 4px 0 var(--t-blk)}
+.side.tv .foot{background:var(--t-ye);border-top:3px solid var(--t-blk)}
+.side.tv .name{color:var(--t-blk);font-weight:900}
+.side.tv .num{background:var(--t-blk);color:var(--t-ye);border:0;border-radius:6px;transform:none}
+.side.tv .count{background:rgba(17,17,17,.85);color:var(--t-ye);border:2px solid var(--t-ye);border-radius:10px}
+.side.tv .pip{border-color:var(--t-blk)}
+.side.tv .pip.on{background:var(--t-blk);border-color:var(--t-blk)}
+.side.tv .tile[data-n="3"]{border-color:var(--t-blk);box-shadow:0 0 0 3px #fff,0 0 22px rgba(255,214,10,.9),4px 4px 0 var(--t-blk)}
+.side.tv .tile[data-n="3"] .foot{background:var(--t-blk)}
+.side.tv .tile[data-n="3"] .name{color:var(--t-ye)}
+.side.tv .tile[data-n="3"] .count{background:var(--t-ye);color:var(--t-blk);border-color:var(--t-blk)}
+.side.tv .tile[data-n="3"] .pip{border-color:var(--t-ye)}
+.side.tv .tile[data-n="3"] .pip.on{background:var(--t-ye);border-color:var(--t-ye)}
+.side.tv .minus,.side.tv .mv{background:var(--t-blk);color:var(--t-ye);border:2px solid var(--t-ye);border-radius:8px}
+.side.tv .tile.sel{border:3px solid var(--t-blk);box-shadow:0 0 0 3px #fff,4px 4px 0 var(--t-blk)}
+.side.tv .check{background:var(--t-blk);color:var(--t-ye)}
+.duel .side.tv{background:
+  repeating-linear-gradient(0deg,rgba(0,0,0,.055) 0 2px,transparent 2px 4px),
+  linear-gradient(114deg,transparent 0 62%,var(--t-blk) 62% 75%,transparent 75%),
+  linear-gradient(160deg,#ffe75a,#ffc300);box-shadow:inset 0 4px 0 var(--t-blk),0 8px 24px rgba(0,0,0,.5);border-radius:14px}
+.duel .side.tv::before{background:none}
 </style>
 
 <div class="app" id="app">
@@ -460,7 +566,7 @@ body.moon .dksel .gl{color:var(--m-ma)}
   <div class="top">
     <div class="seg" role="group" aria-label="人数" id="mode"></div>
     <div class="seg" role="group" aria-label="絵柄" id="art"></div>
-    <div class="seg" role="group" aria-label="P3Pの配色" id="p3pt"></div>
+    <div class="seg" role="group" aria-label="配色" id="theme"></div>
     <div class="dksel" id="dkme"><span class="gl">自分のデッキ</span><div class="seg" role="group" aria-label="自分のデッキ"></div></div>
     <div class="dksel" id="dkopp"><span class="gl">相手のデッキ</span><div class="seg" role="group" aria-label="相手のデッキ"></div></div>
     <span class="spacer"></span>
@@ -475,6 +581,10 @@ const D = JSON.parse(document.getElementById("data").textContent);
 const DECKS = ["P3","P3P","P4","P5"], SER = {P3:"P3",P3P:"P3",P4:"P4",P5:"P5"};
 const DCOL = {P3:"#2b8cff", P3P:"#3d7cff", P4:"#ffc61a", P5:"#ff2d2d"};
 const PINK = "#e040e0";  // P3Pの差し色
+// ゲーム風の配色(2026/12/13):P3P=MOON(ピンク・えんじ・黄)、P4=TV(黄・黒)、P5=PHANTOM(赤・黒・白)。「シンプル」で従来の配色
+const GAME_THEME = {P3P: "moon", P4: "tv", P5: "phantom"};
+const themeMode = () => st.theme || (st.p3pt === "blue" ? "simple" : "game");
+const themeOf = deck => themeMode() === "game" ? (GAME_THEME[deck] || "") : "";
 const LS = "arcana-counter-v2";
 const mkSide = deck => ({deck, sel:{}, cnt:{}, en:0, turn:0});
 let st = {mode:"single", art:"chara", flip:true, me:mkSide("P5"), opp:mkSide("P3")};
@@ -511,8 +621,8 @@ function imgFor(name, deck) {
 function renderTop() {
   seg($("mode"), [["single","1人"],["duel","2人対戦"]], st.mode, v => { st.mode = v; save(); render(); });
   seg($("art"), [["chara","キャラ"],["ar","アルカナ(AR+)"]], st.art, v => { st.art = v; save(); render(); });
-  seg($("p3pt"), [["moon","P3P:MOON"],["blue","P3P:青"]], st.p3pt || "moon", v => { st.p3pt = v; save(); render(); });
-  document.body.classList.toggle("moon", st.me.deck === "P3P" && (st.p3pt || "moon") === "moon");
+  seg($("theme"), [["game","ゲーム風"],["simple","シンプル"]], themeMode(), v => { st.theme = v; save(); render(); });
+  for (const t of Object.values(GAME_THEME)) document.body.classList.toggle(t, themeOf(st.me.deck) === t);
   // 横向きではデッキの切り替えを歯車の中に(2026/12/13)
   const setDeck = (p, v) => { st[p].deck = v; ui[p].editing = false; save(); render(); };
   seg($("dkme").querySelector(".seg"), DECKS.map(k => [k, k]), st.me.deck, v => setDeck("me", v));
@@ -533,7 +643,7 @@ $("flip").onclick = () => { st.flip = !st.flip; save(); render(); };
 function buildSide(p) {
   const S = st[p], U = ui[p];
   const el = document.createElement("section");
-  el.className = "side " + p + (p === "opp" && st.flip ? " flip" : "") + (S.deck === "P3P" && (st.p3pt || "moon") === "moon" ? " moon" : "");
+  el.className = "side " + p + (p === "opp" && st.flip ? " flip" : "") + (themeOf(S.deck) ? " " + themeOf(S.deck) : "");
   el.dataset.deck = S.deck;
   el.setAttribute("aria-label", p === "me" ? "自分" : "相手");
   el.innerHTML = `<div class="bar">${st.mode === "duel" ? `<span class="who">${p === "me" ? "自分" : "相手"}</span>` : ""}
